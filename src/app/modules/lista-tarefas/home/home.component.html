@@ -1,0 +1,33 @@
+<div class="container">
+  <div class="cadastrar-tarefa-grupo">
+    <div class="input-group">
+      <po-input
+        name="titulo"
+        p-placeholder="Insira o titulo da tarefa..."
+        (p-keydown)="titulo.set(tarefa.inputEl.nativeElement.value)"
+        #tarefa
+      ></po-input>
+
+      <po-select
+        class="po-md-6"
+        name="categoria"
+        p-clean
+        (ngModel)="('city')"
+        [p-options]="categorias"
+        (p-change)="onSelectChange($event)"
+      >
+      </po-select>
+
+      <po-input
+        name="tarefa"
+        p-placeholder="Insira uma nova tarefa..."
+        (p-keydown)="descricao.set(tarefa.inputEl.nativeElement.value)"
+        #tarefa
+      ></po-input>
+    </div>
+
+    <po-button p-label="Cadastrar" (p-click)="addItem()"> </po-button>
+  </div>
+
+  <app-table-list></app-table-list>
+</div>
